@@ -38,6 +38,7 @@
   },
   "suggests": {
     "hexal": "*",
-    "moreiotas": "*"
+    "moreiotas": "*",
+    "hexflow": "*"
   }
 }
