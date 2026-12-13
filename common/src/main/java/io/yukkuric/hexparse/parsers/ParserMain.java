@@ -45,7 +45,7 @@ public class ParserMain {
         try {
             cutterResult = CodeCutter.splitCode(code);
         } catch (Throwable e) {
-            caller.sendSystemMessage(CodeHelpers.dumpError(Component.translatable("hexparse.msg.parse_error", e.getLocalizedMessage()), e));
+            caller.sendSystemMessage(CodeHelpers.dumpError(Component.translatable("hexparse.msg.parse_error", Objects.toString(e.getLocalizedMessage())), e));
             cutterResult = CodeCutter.tryRecoverSplittedCode();
         }
         return ParseCode(cutterResult, caller);
@@ -85,7 +85,7 @@ public class ParserMain {
                                 caller.sendSystemMessage(Component.translatable("hexparse.msg.error.unknown_symbol", frag).withStyle(ChatFormatting.GOLD));
                             else if (parsed != IGNORED) stack.peek().add(parsed);
                         } catch (Throwable e) {
-                            caller.sendSystemMessage(CodeHelpers.dumpError(Component.translatable("hexparse.msg.parse_error_node", frag, e.getLocalizedMessage()), e));
+                            caller.sendSystemMessage(CodeHelpers.dumpError(Component.translatable("hexparse.msg.parse_error_node", frag, Objects.toString(e.getLocalizedMessage())), e));
                         }
                         break;
                 }
@@ -94,7 +94,7 @@ public class ParserMain {
                 throw new RuntimeException(YCLib.doTranslate("hexparse.msg.error.bracket.open"));
             }
         } catch (Throwable e) {
-            caller.sendSystemMessage(CodeHelpers.dumpError(Component.translatable("hexparse.msg.parse_error", e.getLocalizedMessage()), e));
+            caller.sendSystemMessage(CodeHelpers.dumpError(Component.translatable("hexparse.msg.parse_error", Objects.toString(e.getLocalizedMessage())), e));
             // try fix data anyway
             while (stack.size() > 1) {
                 var sub = IotaFactory.makeList(stack.pop());
@@ -114,7 +114,7 @@ public class ParserMain {
         } catch (Throwable e) {
             if (caller != null)
                 caller.sendSystemMessage(
-                        CodeHelpers.dumpError(Component.translatable("hexparse.msg.parse_error", e.getLocalizedMessage()), e)
+                        CodeHelpers.dumpError(Component.translatable("hexparse.msg.parse_error", Objects.toString(e.getLocalizedMessage())), e)
                 );
             return res;
         }
@@ -182,7 +182,7 @@ public class ParserMain {
                 default -> "UNKNOWN";
             };
         } catch (Throwable e) {
-            caller.sendSystemMessage(CodeHelpers.dumpError(Component.translatable("hexparse.msg.parse_error_node", Objects.toString(node), e.getLocalizedMessage()), e));
+            caller.sendSystemMessage(CodeHelpers.dumpError(Component.translatable("hexparse.msg.parse_error_node", Objects.toString(node), Objects.toString(e.getLocalizedMessage())), e));
             return "ERROR";
         }
     }
