@@ -38,6 +38,11 @@ subprojects {
         // See https://docs.gradle.org/current/userguide/declaring_repositories.html
         // for more information about repositories.
         mavenLocal()
+        maven {
+            name = 'My Proxy'
+            url = 'http://localhost:3721/'
+            allowInsecureProtocol = true
+        }
         maven { url "https://maven.blamejared.com/" }
         maven { url "https://maven.terraformersmc.com/releases/" }
     }

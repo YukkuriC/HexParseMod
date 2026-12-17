@@ -1,5 +1,11 @@
 pluginManagement {
     repositories {
+        mavenLocal()
+        maven {
+            name = 'My Proxy'
+            url = 'http://localhost:3721/'
+            allowInsecureProtocol = true
+        }
         maven { url "https://maven.fabricmc.net/" }
         maven { url "https://maven.architectury.dev/" }
         maven { url "https://files.minecraftforge.net/maven/" }
